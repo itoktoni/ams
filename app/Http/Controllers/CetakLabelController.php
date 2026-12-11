@@ -31,7 +31,7 @@ class CetakLabelController extends Controller
             $query->where('aset_status', $request->input('status'));
         }
         if ($request->filled('nama')) {
-            $query->where('aset_nama', 'like', '%'.$request->input('nama').'%');
+            $query->where('aset_nama', $request->input('nama'));
         }
         if ($request->filled('tanggal_dari')) {
             $query->whereDate('created_at', '>=', $request->input('tanggal_dari'));
@@ -83,6 +83,7 @@ class CetakLabelController extends Controller
             'kategoris' => KategoriAset::getOptions(),
             'lokasis' => LokasiAset::getOptions(),
             'statuses' => \App\Enums\Aset\StatusAsetEnum::getOptions(),
+            'namas' => Aset::query()->distinct()->orderBy('aset_nama')->pluck('aset_nama', 'aset_nama')->all(),
         ]);
     }
 
