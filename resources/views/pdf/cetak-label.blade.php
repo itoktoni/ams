@@ -12,7 +12,7 @@
   .label {
     border: 0.5pt dashed #999;
     border-radius: 4px;
-    padding: 1.5mm;
+    padding: 1mm 1.5mm 0.5mm;
     text-align: center;
     overflow: hidden;
     height: 20mm;
