@@ -20,8 +20,8 @@
   table.top td { vertical-align: middle; padding: 0; }
   td.logo { text-align: left; }
   .logo img { height: 20px; }
-  td.qr { width: 22mm; text-align: right; }
-  .qr img { width: 20mm; height: 20mm; }
+  td.qr { width: 18mm; text-align: right; }
+  .qr img { width: 16mm; height: 16mm; }
   .kode { font-size: 7pt; font-weight: bold; margin-top: 3px; word-break: break-all; }
   .nama { font-size: 7pt; margin-top: 2px; word-wrap: break-word; }
   .kode-aset { font-size: 6pt; color: #444; margin-top: 1px; font-family: DejaVu Sans Mono, monospace; }
