@@ -30,6 +30,9 @@ class CetakLabelController extends Controller
         if ($request->filled('status')) {
             $query->where('aset_status', $request->input('status'));
         }
+        if ($request->filled('nama')) {
+            $query->where('aset_nama', 'like', '%'.$request->input('nama').'%');
+        }
         if ($request->filled('tanggal_dari')) {
             $query->whereDate('created_at', '>=', $request->input('tanggal_dari'));
         }
@@ -75,7 +78,7 @@ class CetakLabelController extends Controller
 
         return view('pages.cetak-label.index', [
             'items' => $items,
-            'filters' => $request->only(['department_id', 'kategori_id', 'lokasi_id', 'status', 'tanggal_dari', 'tanggal_sampai']),
+            'filters' => $request->only(['department_id', 'kategori_id', 'lokasi_id', 'status', 'nama', 'tanggal_dari', 'tanggal_sampai']),
             'departments' => Department::getOptions(),
             'kategoris' => KategoriAset::getOptions(),
             'lokasis' => LokasiAset::getOptions(),

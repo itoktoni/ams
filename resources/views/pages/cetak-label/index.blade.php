@@ -40,6 +40,10 @@
                 </select>
             </div>
             <div class="col-span-6 md:col-span-3">
+                <label class="text-xs font-medium text-on-surface-variant">Nama Barang</label>
+                <input type="text" name="nama" value="{{ $filters['nama'] ?? '' }}" placeholder="cth: Kursi" class="w-full h-10 px-3 border border-outline-variant rounded-xl text-sm">
+            </div>
+            <div class="col-span-6 md:col-span-3">
                 <label class="text-xs font-medium text-on-surface-variant">Tanggal Buat (Dari)</label>
                 <input type="date" name="tanggal_dari" value="{{ $filters['tanggal_dari'] ?? '' }}" class="w-full h-10 px-3 border border-outline-variant rounded-xl text-sm">
             </div>
