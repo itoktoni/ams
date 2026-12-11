@@ -46,7 +46,6 @@
               </table>
               <div class="kode">{{ $aset->nomor_label }}</div>
               <div class="nama">{{ \Illuminate\Support\Str::limit($aset->aset_nama, 40) }}</div>
-              <div class="kode-aset">{{ $aset->aset_kode }}</div>
             </div>
           </td>
         @endforeach
