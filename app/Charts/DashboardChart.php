@@ -3,8 +3,8 @@
 namespace App\Charts;
 
 use App\Models\Aset;
+use App\Models\BbmPengajuan;
 use App\Models\Notification;
-use App\Models\Tiket;
 use App\Models\User;
 use ArielMejiaDev\LarapexCharts\LarapexChart;
 use Carbon\Carbon;
@@ -82,32 +82,37 @@ class DashboardChart
     }
 
     /**
-     * Distribusi status tiket (buka, ditugaskan, progres, selesai, ...).
+     * Liter BBM disetujui per bulan — 6 bulan terakhir.
      */
-    public function tiketStatusDistribution(): LarapexChart
+    public function bbmLiterPerBulan(): LarapexChart
     {
-        $rows = Tiket::query()
-            ->select('tiket_status', DB::raw('count(*) as total'))
-            ->groupBy('tiket_status')
-            ->get();
+        $months = collect(range(5, 0))->map(function ($i) {
+            $d = Carbon::now()->subMonths($i);
 
-        $labels = $rows->pluck('tiket_status')->map(fn ($s) => ucfirst((string) $s))->toArray();
-        $data = $rows->pluck('total')->toArray();
+            return [
+                'periode' => $d->format('Y-m'),
+                'label' => $d->translatedFormat('M y'),
+            ];
+        });
 
-        if (empty($data)) {
-            $labels = ['—'];
-            $data = [0];
-        }
+        $rows = BbmPengajuan::query()
+            ->select('bbm_pengajuan_periode', DB::raw('SUM(bbm_pengajuan_liter) as total'))
+            ->whereIn('bbm_pengajuan_periode', $months->pluck('periode')->all())
+            ->where('bbm_pengajuan_status', \App\Enums\Bbm\StatusPengajuanBbmEnum::DISETUJUI)
+            ->groupBy('bbm_pengajuan_periode')
+            ->pluck('total', 'bbm_pengajuan_periode');
 
-        return (new LarapexChart)->donutChart()
-            ->setTitle('Status Tiket')
-            ->setSubtitle('Distribusi tiket per status')
+        $data = $months->map(fn ($m) => (float) ($rows[$m['periode']] ?? 0))->toArray();
+
+        return (new LarapexChart)->barChart()
+            ->setTitle('BBM Disetujui')
+            ->setSubtitle('Liter per bulan — 6 bulan terakhir')
             ->addData($data)
-            ->setLabels($labels)
-            ->setColors(['#3755c3', '#0ea5e9', '#d97706', '#16a34a', '#9333ea', '#dc2626'])
+            ->setXAxis($months->pluck('label')->toArray())
+            ->setColors(['#3755c3'])
+            ->setGrid()
             ->setHeight(300)
-            ->setToolbar(false)
-            ->setOptions($this->donutOptions());
+            ->setToolbar(false);
     }
 
     /**
