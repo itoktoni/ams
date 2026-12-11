@@ -19,7 +19,7 @@
   table.top { width: 100%; border-collapse: collapse; table-layout: fixed; }
   table.top td { vertical-align: middle; padding: 0; }
   td.logo { text-align: left; }
-  .logo img { height: 20px; }
+  .logo img { height: 34px; }
   td.qr { width: 18mm; text-align: right; }
   .qr img { width: 16mm; height: 16mm; }
   .kode { font-size: 7pt; font-weight: bold; margin-top: 3px; word-break: break-all; }
