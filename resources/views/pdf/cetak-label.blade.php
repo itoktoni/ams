@@ -18,9 +18,11 @@
   }
   table.top { width: 100%; border-collapse: collapse; table-layout: fixed; }
   table.top td { vertical-align: middle; padding: 0; }
-  td.qr { width: 36mm; text-align: center; }
-  .qr img { width: 34mm; height: 34mm; }
-  td.data { text-align: left; padding-right: 2mm !important; }
+  td.qr { width: 28mm; text-align: center; }
+  .qr img { width: 26mm; height: 26mm; }
+  td.data { text-align: left; padding-right: 2mm !important; overflow: hidden; }
+  .kode { font-size: 6.5pt; font-weight: bold; margin-top: 2px; word-break: break-all; }
+  .nama { font-size: 6.5pt; margin-top: 2px; word-break: break-word; }
   .logo img { height: 18px; margin-bottom: 1px; }
   .kode { font-size: 7pt; font-weight: bold; margin-top: 3px; word-break: break-all; }
   .nama { font-size: 7pt; margin-top: 2px; word-wrap: break-word; }
