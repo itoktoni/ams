@@ -12,21 +12,19 @@
   .label {
     border: 0.5pt dashed #999;
     border-radius: 4px;
-    padding: 4px 3px;
+    padding: 2px;
     text-align: center;
     overflow: hidden;
+    height: 30mm;
   }
   table.top { width: 100%; border-collapse: collapse; table-layout: fixed; }
   table.top td { vertical-align: middle; padding: 0; }
-  td.qr { width: 28mm; text-align: center; }
-  .qr img { width: 26mm; height: 26mm; }
-  td.data { text-align: left; padding-right: 2mm !important; overflow: hidden; }
-  .kode { font-size: 6pt; font-weight: bold; margin-top: 2px; word-break: break-all; overflow-wrap: break-word; }
-  .nama { font-size: 6.5pt; margin-top: 2px; word-break: break-word; overflow-wrap: break-word; }
-  .logo img { height: 18px; margin-bottom: 1px; }
-  .kode { font-size: 7pt; font-weight: bold; margin-top: 3px; word-break: break-all; }
-  .nama { font-size: 7pt; margin-top: 2px; word-wrap: break-word; }
-  .kode-aset { font-size: 6pt; color: #444; margin-top: 1px; font-family: DejaVu Sans Mono, monospace; }
+  td.qr { width: 24mm; text-align: center; }
+  .qr img { width: 22mm; height: 22mm; }
+  td.data { text-align: left; padding-right: 1.5mm !important; overflow: hidden; }
+  .logo img { height: 16px; margin-bottom: 1px; }
+  .kode { font-size: 6pt; font-weight: bold; margin-top: 1px; word-break: break-all; overflow-wrap: break-word; }
+  .nama { font-size: 6pt; margin-top: 1px; word-break: break-word; overflow-wrap: break-word; }
 </style>
 </head>
 <body>
