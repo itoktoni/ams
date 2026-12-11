@@ -41,7 +41,7 @@
             </div>
             <div class="col-span-6 md:col-span-3">
                 <label class="text-xs font-medium text-on-surface-variant">Nama Barang</label>
-                <select name="nama" class="w-full h-10 px-3 border border-outline-variant rounded-xl text-sm">
+                <select name="nama" class="w-full h-10 px-3 border border-outline-variant rounded-xl text-sm search">
                     <option value="">Semua</option>
                     @foreach($namas as $val => $label)
                     <option value="{{ $val }}" @selected((string)($filters['nama'] ?? '') === (string)$val)>{{ $label }}</option>
