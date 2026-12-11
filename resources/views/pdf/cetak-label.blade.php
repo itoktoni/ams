@@ -21,8 +21,8 @@
   td.qr { width: 28mm; text-align: center; }
   .qr img { width: 26mm; height: 26mm; }
   td.data { text-align: left; padding-right: 2mm !important; overflow: hidden; }
-  .kode { font-size: 6.5pt; font-weight: bold; margin-top: 2px; word-break: break-all; }
-  .nama { font-size: 6.5pt; margin-top: 2px; word-break: break-word; }
+  .kode { font-size: 6pt; font-weight: bold; margin-top: 2px; word-break: break-all; overflow-wrap: break-word; }
+  .nama { font-size: 6.5pt; margin-top: 2px; word-break: break-word; overflow-wrap: break-word; }
   .logo img { height: 18px; margin-bottom: 1px; }
   .kode { font-size: 7pt; font-weight: bold; margin-top: 3px; word-break: break-all; }
   .nama { font-size: 7pt; margin-top: 2px; word-wrap: break-word; }
@@ -42,7 +42,7 @@
                     @if(!empty($aset->logo_data_uri))
                       <div class="logo"><img src="{{ $aset->logo_data_uri }}" alt="Logo"></div>
                     @endif
-                    <div class="kode">{{ $aset->nomor_label }}</div>
+                    <div class="kode">{!! str_replace('/', '/<wbr>', e($aset->nomor_label)) !!}</div>
                     <div class="nama">{{ \Illuminate\Support\Str::limit($aset->aset_nama, 40) }}</div>
                   </td>
                   <td class="qr"><div class="qr"><img src="{{ $aset->qr_data_uri }}" alt="QR"></div></td>
