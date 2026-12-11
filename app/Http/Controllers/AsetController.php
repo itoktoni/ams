@@ -121,6 +121,11 @@ class AsetController extends Controller
     {
         $query = $this->traitGetData()->with(['hasKategori', 'hasLokasi', 'hasPeminjamanAktif']);
 
+        // Default: terbaru dulu (data lama di belakang) bila user tidak memilih sort.
+        if (! request()->input('sort.0')) {
+            $query->orderBy('aset.aset_id', 'desc');
+        }
+
         $user = auth()->user();
         if (! $user) return $query;
 

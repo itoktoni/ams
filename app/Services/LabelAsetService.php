@@ -293,8 +293,24 @@ class LabelAsetService
 
     /**
      * Cari file logo: favicon config website → WEBSITE_LOGO → apple-touch-icon → null.
+     * Hasil di-memoize per request (dipanggil sekali per label saat cetak massal).
      */
+    private static ?\GdImage $logoMemo = null;
+
+    private static bool $logoResolved = false;
+
     private static function loadLogo(): ?\GdImage
+    {
+        if (self::$logoResolved) {
+            return self::$logoMemo;
+        }
+        self::$logoResolved = true;
+        self::$logoMemo = self::resolveLogo();
+
+        return self::$logoMemo;
+    }
+
+    private static function resolveLogo(): ?\GdImage
     {
         $candidates = array_merge(
             self::resolveConfiguredPaths(config('website.favicon')),

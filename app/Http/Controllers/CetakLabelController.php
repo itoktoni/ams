@@ -48,8 +48,13 @@ class CetakLabelController extends Controller
                 $aset->update(['aset_kode_qr' => strtoupper(Str::random(10))]);
                 $aset->refresh();
             }
-            // Nomor label APN/IX/SDM/DST1/078 (dibuat sekali, lalu dipakai permanen) + QR berlogo
-            $aset->nomor_label = \App\Services\LabelAsetService::nomorLabel($aset);
+            // Nomor label idempotent: yang sudah ada dipakai langsung (tanpa query relasi).
+            $raw = $aset->getAttributes()['aset_nomor_label'] ?? null;
+            if (empty($raw)) {
+                $raw = \App\Services\LabelAsetService::nomorLabel($aset);
+                $aset->refresh();
+            }
+            $aset->nomor_label = $raw;
             $segments = explode('/', $aset->nomor_label);
             $aset->nomor_label_kode = end($segments) ?: $aset->nomor_label;
             $aset->nomor_label_rest = count($segments) > 1 ? implode('/', array_slice($segments, 0, -1)) : '';
@@ -65,6 +70,7 @@ class CetakLabelController extends Controller
 
     public function getIndex(GeneralRequest $request)
     {
+        set_time_limit(120);
         $items = $this->withQr($this->filteredQuery($request)->limit(100)->get());
 
         return view('pages.cetak-label.index', [
@@ -79,6 +85,8 @@ class CetakLabelController extends Controller
 
     public function getPdf(GeneralRequest $request)
     {
+        // 500 label × render QR bisa >30 detik (terutama DB remote) — bebaskan batas.
+        set_time_limit(0);
         $items = $this->withQr($this->filteredQuery($request)->limit(500)->get());
 
         // View memakai baris per 5 label
