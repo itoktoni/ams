@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Laporan;
 use App\Http\Controllers\Controller;
 use App\Models\Aset;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Report Aset — daftar aset + nilai perolehan per periode.
@@ -17,12 +18,13 @@ class AsetReportController extends Controller
 {
     public function getTable(Request $request)
     {
-        return view('pages.laporan.aset.table', [
+        // Opsi filter di-cache (DB remote, jarang berubah) agar form cepat dibuka.
+        return view('pages.laporan.aset.table', Cache::remember('lap.aset.opts', 600, fn () => [
             'statusOptions' => \App\Enums\Aset\StatusAsetEnum::getOptions(),
             'kondisiOptions' => \App\Enums\Aset\KondisiAsetEnum::getOptions(),
             'divisiOptions' => \App\Models\Department::getOptions(),
             'ruanganOptions' => \App\Models\LokasiAset::getOptions(),
-        ]);
+        ]));
     }
 
     public function getPrint(Request $request)

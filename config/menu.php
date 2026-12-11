@@ -119,12 +119,18 @@ return [
                 ['route' => 'bbm-kuota.getTable', 'icon' => 'gas_meter', 'label' => 'Kuota BBM', 'match' => ['bbm-kuota.*']],
             ],
         ],
-        // HIDDEN: Laporan — uncomment untuk tampilkan lagi
+        [
+            'label' => 'Laporan',
+            'items' => [
+                ['route' => 'laporan-aset.getTable', 'icon' => 'precision_manufacturing', 'label' => 'Lap. Aset'],
+                ['route' => 'laporan-penyusutan.getTable', 'icon' => 'trending_down', 'label' => 'Lap. Penyusutan'],
+                ['route' => 'laporan-bbm.getTable', 'icon' => 'local_gas_station', 'label' => 'Lap. BBM'],
+            ],
+        ],
+        // HIDDEN: Laporan lain — uncomment untuk tampilkan lagi
         // [
         //     'label' => 'Laporan',
         //     'items' => [
-        //         ['route' => 'laporan-aset.getTable', 'icon' => 'precision_manufacturing', 'label' => 'Lap. Aset'],
-        //         ['route' => 'laporan-penyusutan.getTable', 'icon' => 'trending_down', 'label' => 'Lap. Penyusutan'],
         //         ['route' => 'laporan-peminjaman.getTable', 'icon' => 'swap_horiz', 'label' => 'Lap. Peminjaman'],
         //         ['route' => 'laporan-perpindahan.getTable', 'icon' => 'local_shipping', 'label' => 'Lap. Perpindahan'],
         //         ['route' => 'laporan-opname.getTable', 'icon' => 'qr_code_scanner', 'label' => 'Lap. Opname'],
@@ -136,7 +142,6 @@ return [
         //         ['route' => 'laporan-permintaan.getTable', 'icon' => 'inventory_2', 'label' => 'Lap. Permintaan SC'],
         //         ['route' => 'laporan-service.getTable', 'icon' => 'history', 'label' => 'Lap. Service'],
         //         ['route' => 'laporan-penjualan.getTable', 'icon' => 'sell', 'label' => 'Lap. Penjualan'],
-        //         ['route' => 'laporan-bbm.getTable', 'icon' => 'local_gas_station', 'label' => 'Lap. BBM'],
         //     ],
         // ],
         [
