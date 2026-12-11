@@ -18,6 +18,11 @@ class CetakLabelController extends Controller
     {
         $query = Aset::query()->with(['hasKategori', 'hasLokasi', 'hasPenanggungJawab.hasDepartment'])->orderBy('aset_nama');
 
+        // Aset yang disembunyikan dari cetak label (permintaan: hide saat print).
+        $query->whereNotIn('aset_kode', [
+            'AST/202611/00127',
+        ]);
+
         if ($request->filled('department_id')) {
             $query->whereHas('hasPenanggungJawab', fn ($q) => $q->where('department_id', $request->input('department_id')));
         }
