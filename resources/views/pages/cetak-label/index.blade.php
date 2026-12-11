@@ -51,9 +51,9 @@
                 <button type="submit" class="h-10 px-5 rounded-xl bg-primary text-on-primary font-semibold w-full">Tampilkan</button>
             </div>
             <div class="col-span-6 md:col-span-3 flex items-end">
-                <a href="{{ route('cetak-label.getPdf', request()->only(['department_id', 'kategori_id', 'lokasi_id', 'status', 'tanggal_dari', 'tanggal_sampai'])) }}" target="_blank" class="h-10 px-5 rounded-xl bg-emerald-600 text-white font-semibold w-full inline-flex items-center justify-center gap-1">
+                <button type="submit" formaction="{{ route('cetak-label.getPdf') }}" formtarget="_blank" class="h-10 px-5 rounded-xl bg-emerald-600 text-white font-semibold w-full inline-flex items-center justify-center gap-1">
                     <span class="material-symbols-outlined text-lg">print</span> Cetak PDF A4
-                </a>
+                </button>
             </div>
         </form>
         <p class="col-span-12 text-xs text-on-surface-variant mt-1">Label A4: 5 kolom per baris, garis potong putus-putus tipis. Preview di bawah (maks 100), PDF maks 500 baris.</p>
