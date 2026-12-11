@@ -15,12 +15,11 @@
     padding: 2px;
     text-align: center;
     overflow: hidden;
-    height: 30mm;
   }
   table.top { width: 100%; border-collapse: collapse; table-layout: fixed; }
   table.top td { vertical-align: middle; padding: 0; }
-  td.qr { width: 24mm; text-align: center; }
-  .qr img { width: 22mm; height: 22mm; }
+  td.qr { width: 20mm; text-align: center; }
+  .qr img { width: 18mm; height: 18mm; }
   td.data { text-align: left; padding-right: 1.5mm !important; overflow: hidden; }
   .logo img { height: 16px; margin-bottom: 1px; }
   .kode { font-size: 6pt; font-weight: bold; margin-top: 1px; word-break: break-all; overflow-wrap: break-word; }
