@@ -20,7 +20,7 @@
   table.top td { vertical-align: middle; padding: 0; }
   td.qr { width: 36mm; text-align: center; }
   .qr img { width: 34mm; height: 34mm; }
-  td.data { text-align: left; padding-left: 2mm !important; }
+  td.data { text-align: left; padding-right: 2mm !important; }
   .logo img { height: 18px; margin-bottom: 1px; }
   .kode { font-size: 7pt; font-weight: bold; margin-top: 3px; word-break: break-all; }
   .nama { font-size: 7pt; margin-top: 2px; word-wrap: break-word; }
@@ -36,7 +36,6 @@
             <div class="label">
               <table class="top">
                 <tr>
-                  <td class="qr"><div class="qr"><img src="{{ $aset->qr_data_uri }}" alt="QR"></div></td>
                   <td class="data">
                     @if(!empty($aset->logo_data_uri))
                       <div class="logo"><img src="{{ $aset->logo_data_uri }}" alt="Logo"></div>
@@ -44,6 +43,7 @@
                     <div class="kode">{{ $aset->nomor_label }}</div>
                     <div class="nama">{{ \Illuminate\Support\Str::limit($aset->aset_nama, 40) }}</div>
                   </td>
+                  <td class="qr"><div class="qr"><img src="{{ $aset->qr_data_uri }}" alt="QR"></div></td>
                 </tr>
               </table>
             </div>
