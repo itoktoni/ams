@@ -89,8 +89,8 @@ class CetakLabelController extends Controller
         set_time_limit(0);
         $items = $this->withQr($this->filteredQuery($request)->limit(500)->get());
 
-        // View memakai baris per 5 label
-        $rows = $items->chunk(5);
+        // View memakai 4 label besar per halaman (2x2) agar QR mudah di-scan
+        $rows = $items->chunk(4);
 
         // Preview HTML mentah (cek CSS) — ?format=html
         if ($request->input('format') === 'html') {

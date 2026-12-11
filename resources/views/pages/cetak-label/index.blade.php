@@ -56,7 +56,7 @@
                 </button>
             </div>
         </form>
-        <p class="col-span-12 text-xs text-on-surface-variant mt-1">Label A4: 5 kolom per baris, garis potong putus-putus tipis. Preview di bawah (maks 100), PDF maks 500 baris.</p>
+        <p class="col-span-12 text-xs text-on-surface-variant mt-1">Label A4: 4 label besar per halaman (2x2) agar QR mudah di-scan. Preview di bawah (maks 100), PDF maks 500 baris.</p>
     </x-card>
 
     <x-card :label="'Preview — ' . count($items) . ' aset'" icon="list_alt">

@@ -3,60 +3,55 @@
 <head>
 <meta charset="utf-8">
 <style>
-  @page { size: A4 portrait; margin: 10mm 8mm; }
+  @page { size: A4 portrait; margin: 12mm 10mm; }
   * { box-sizing: border-box; }
   body { font-family: DejaVu Sans, sans-serif; color: #111; margin: 0; }
-  table.grid { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
-  table.grid td { width: 20%; vertical-align: top; padding: 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  table.grid { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; }
+  table.grid td { width: 50%; vertical-align: top; padding: 0; }
   .label {
-    border: 0.5pt dashed #999;
-    border-radius: 4px;
-    padding: 2px;
+    border: 0.7pt dashed #999;
+    border-radius: 8px;
+    padding: 10px 8px;
     text-align: center;
-    height: 78px;
-    overflow: hidden;
+    min-height: 118mm;
   }
-  table.top { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  table.top td { vertical-align: middle; padding: 0; }
-  td.logo { width: auto; text-align: left; }
-  .logo img { height: 30px; }
-  td.qr { width: 40px; text-align: right; }
-  .qr img { width: 38px; height: 38px; }
-  .kode { font-size: 5pt; line-height: 1.15; margin-top: 2px; word-break: break-all; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; }
-  .nama { font-size: 5.5pt; line-height: 1.2; margin-top: 1px; word-wrap: break-word; overflow-wrap: break-word; }
-  .url { font-size: 4.5pt; color: #888; margin-top: 1px; word-break: break-all; }
-  .cut { font-size: 4pt; color: #aaa; margin-top: 1px; }
+  .logo img { height: 44px; }
+  .qr img { width: 62mm; height: 62mm; }
+  .kode { font-size: 13pt; font-weight: bold; margin-top: 6px; word-break: break-all; }
+  .nama { font-size: 11pt; margin-top: 4px; word-wrap: break-word; }
+  .kode-aset { font-size: 9pt; color: #444; margin-top: 2px; font-family: DejaVu Sans Mono, monospace; }
 </style>
 </head>
 <body>
-  <table class="grid">
-    @forelse($items as $row)
-      <tr>
-        @foreach($row as $aset)
-          <td>
-            <div class="label">
-              <table class="top">
-                <tr>
-                  <td class="logo">
-                    @if(!empty($aset->logo_data_uri))
-                      <div class="logo"><img src="{{ $aset->logo_data_uri }}" alt="Logo"></div>
-                    @endif
-                  </td>
-                  <td class="qr"><div class="qr"><img src="{{ $aset->qr_data_uri }}" alt="QR"></div></td>
-                </tr>
-              </table>
-              <div class="kode" @if(strlen($aset->nomor_label ?? '') > 28) style="font-size: 4.2pt;" @endif>{{ $aset->nomor_label }}</div>
-              <div class="nama">{{ \Illuminate\Support\Str::limit($aset->aset_nama, 45) }}</div>
-            </div>
-          </td>
+  @forelse($items as $row)
+    <div class="page">
+      <table class="grid">
+        @foreach($row->chunk(2) as $pair)
+          <tr>
+            @foreach($pair as $aset)
+              <td>
+                <div class="label">
+                  @if(!empty($aset->logo_data_uri))
+                    <div class="logo"><img src="{{ $aset->logo_data_uri }}" alt="Logo"></div>
+                  @endif
+                  <div class="qr"><img src="{{ $aset->qr_data_uri }}" alt="QR"></div>
+                  <div class="kode">{{ $aset->nomor_label }}</div>
+                  <div class="nama">{{ $aset->aset_nama }}</div>
+                  <div class="kode-aset">{{ $aset->aset_kode }}</div>
+                </div>
+              </td>
+            @endforeach
+            @for($i = $pair->count(); $i < 2; $i++)
+              <td></td>
+            @endfor
+          </tr>
         @endforeach
-        @for($i = $row->count(); $i < 5; $i++)
-          <td></td>
-        @endfor
-      </tr>
-    @empty
-      <tr><td colspan="5">Tidak ada data aset.</td></tr>
-    @endforelse
-  </table>
+      </table>
+    </div>
+  @empty
+    <p>Tidak ada data aset.</p>
+  @endforelse
 </body>
 </html>
